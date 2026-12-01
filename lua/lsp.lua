@@ -66,7 +66,16 @@ function M.setup()
 
   vim.lsp.config("*", {
     capabilities = M.base_capabilities(),
-    on_attach = M.on_attach
+  })
+
+  vim.api.nvim_create_autocmd('LspAttach', {
+    group = vim.api.nvim_create_augroup('UserLspAttach', { clear = true }),
+    callback = function(ev)
+      local client = vim.lsp.get_client_by_id(ev.data.client_id)
+      if client then
+        M.on_attach(client, ev.buf)
+      end
+    end,
   })
 
   vim.lsp.enable({
