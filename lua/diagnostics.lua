@@ -39,12 +39,12 @@ vim.diagnostic.config({
   },
 })
 
-vim.keymap.set('n', ']l', function() vim.diagnostic.jump({ count = 1, wrap = false }) end)
-vim.keymap.set('n', '[l', function() vim.diagnostic.jump({ count = -1, wrap = false }) end)
-vim.keymap.set('n', ']e', function()
+vim.keymap.set({ 'n', 'x', 'o' }, ']l', function() vim.diagnostic.jump({ count = 1, wrap = false }) end)
+vim.keymap.set({ 'n', 'x', 'o' }, '[l', function() vim.diagnostic.jump({ count = -1, wrap = false }) end)
+vim.keymap.set({ 'n', 'x', 'o' }, ']e', function()
   vim.diagnostic.jump({ count = 1, wrap = false, severity = vim.diagnostic.severity.ERROR })
 end)
-vim.keymap.set('n', '[e', function()
+vim.keymap.set({ 'n', 'x', 'o' }, '[e', function()
   vim.diagnostic.jump({ count = -1, wrap = false, severity = vim.diagnostic.severity.ERROR })
 end)
 vim.keymap.set('n', 'gl', vim.diagnostic.open_float)
