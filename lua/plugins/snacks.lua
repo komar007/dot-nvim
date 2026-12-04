@@ -13,20 +13,6 @@ local readline = require('readline')
 local utils = require('utils')
 local alternate = require('plugins.snacks.picker.alternate')
 
-local function yank_gitbrowse_url(what)
-  local value = nil
-  require 'snacks'.gitbrowse.open({ notify = false, what = what, open = function(url) value = url end })
-  vim.fn.setreg(vim.v.register, value, "v")
-end
-
-function _G.yank_gitbrowse_url(_)
-  yank_gitbrowse_url(nil)
-end
-
-function _G.yank_gitbrowse_url_permalink(_)
-  yank_gitbrowse_url("permalink")
-end
-
 ---@return fun(snacs.picker.Config): snacks.picker.Config
 local function extended_source_config(f)
   return function(opts)
@@ -176,31 +162,16 @@ return {
       function()
         require 'snacks'.gitbrowse()
       end,
-      mode = { 'n', 'x' }
+      mode = { 'n', 'x' },
+      desc = "Open current file's browse URL at cursor position in browser",
     },
     {
       "<Leader>gp",
       function()
         require 'snacks'.gitbrowse.open({ what = "permalink" })
       end,
-      mode = { 'n', 'x' }
-    },
-    {
-      -- FIXME: this aliases yank with "gb" operator-pending mapping for `[v`]...
-      "ygb",
-      function()
-        vim.go.operatorfunc = "v:lua.yank_gitbrowse_url"
-        return "g@l"
-      end,
-      expr = true
-    },
-    {
-      "ygp",
-      function()
-        vim.go.operatorfunc = "v:lua.yank_gitbrowse_url_permalink"
-        return "g@l"
-      end,
-      expr = true
+      mode = { 'n', 'x' },
+      desc = "Open current file's permalink URL at cursor position in browser",
     },
   }
 }

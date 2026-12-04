@@ -33,8 +33,47 @@ vim.keymap.set("n", "<leader>y", function()
   end
   vim.fn.setreg(vim.v.register, path)
 end, {
-  desc = "Yank current buffer relative path",
+  desc = "Yank current buffer's relative path",
 })
+
+-- NOTE: this aliases "gb" operator-pending mapping for `[v`]...
+-- As a result: ygb in quick succession - this mapping, y...gb - yank previous changed/yanked text
+vim.keymap.set("n", "ygb", function()
+  vim.go.operatorfunc = "v:lua.yank_gitbrowse_url"
+  return "g@l"
+end, {
+  expr = true,
+  desc = "Yank current file's browse URL at cursor position",
+})
+
+-- NOTE: this aliases "gp" - paste but keep cursor below pasted text
+-- As a result: ygp in quick succession - this mapping, y...gp - nothing
+vim.keymap.set("n", "ygp", function()
+  vim.go.operatorfunc = "v:lua.yank_gitbrowse_url_permalink"
+  return "g@l"
+end, {
+  expr = true,
+  desc = "Yank current file's permalink URL at cursor position",
+})
+
+local function yank_gitbrowse_url(what)
+  local reg = vim.v.register
+  require 'snacks'.gitbrowse.open({
+    notify = false,
+    what = what,
+    open = function(url)
+      vim.fn.setreg(reg, url, "v")
+    end
+  })
+end
+
+function _G.yank_gitbrowse_url(_)
+  yank_gitbrowse_url(nil)
+end
+
+function _G.yank_gitbrowse_url_permalink(_)
+  yank_gitbrowse_url("permalink")
+end
 
 local nvim_011_new_maps = {
   { k = 'grn', m = 'n' },
