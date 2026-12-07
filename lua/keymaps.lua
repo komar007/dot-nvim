@@ -25,7 +25,9 @@ utils.define_text_object_inside_around('.')
 -- last inline changed
 vim.keymap.set({ 'n', 'x', 'o' }, 'gb', ':normal `[v`]<cr>', { noremap = true, silent = true })
 
-vim.keymap.set("n", "<leader>y", function()
+-- NOTE: this aliases "gf" - go to file
+-- As a result: ygf in quick succession - this mapping, y...gf - (arbitrary yank +) go to file
+vim.keymap.set("n", "ygf", function()
   local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
   if path == "" then
     vim.notify("Current buffer has no file path", vim.log.levels.WARN)
