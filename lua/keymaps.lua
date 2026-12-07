@@ -33,7 +33,8 @@ vim.keymap.set("n", "ygf", function()
     vim.notify("Current buffer has no file path", vim.log.levels.WARN)
     return
   end
-  vim.fn.setreg(vim.v.register, path)
+  local pos = vim.api.nvim_win_get_cursor(0)
+  vim.fn.setreg(vim.v.register, string.format("%s:%d", path, pos[1]))
 end, {
   desc = "Yank current buffer's relative path",
 })
