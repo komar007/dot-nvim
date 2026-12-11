@@ -134,7 +134,13 @@ function M.setup_shell_fmt_buf(cmd, opts)
     else
       range = '%'
     end
-    process_buffer_with_shell(cmd, range)
+    local out_cmd
+    if type(cmd) == "function" then
+      out_cmd = cmd()
+    else
+      out_cmd = cmd
+    end
+    process_buffer_with_shell(out_cmd, range)
     if opts.post_hook ~= nil then
       opts.post_hook()
     end

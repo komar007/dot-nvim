@@ -9,4 +9,10 @@ end
 vim.opt_local.wrap = false
 vim.opt_local.textwidth = 100
 
-require('utils').setup_shell_fmt_buf("mdformat --wrap 100 -", {})
+require('utils').setup_shell_fmt_buf(function()
+  local tw = vim.bo.textwidth
+  if tw == 0 then
+    tw = 100
+  end
+  return string.format("mdformat --wrap %d -", tw)
+end, {})
