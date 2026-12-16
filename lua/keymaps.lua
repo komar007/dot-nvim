@@ -13,7 +13,7 @@ end)
 
 -- keep conflict region's area under cursor, delete the rest
 vim.keymap.set('n', '<leader>gc',
-  [[mc?^\([=><\|]\)\1\{6\}<CR>l"_d?^<<<<<<<?0<CR>/^\([=><\|]\)\1\{6\}<CR>"_d/^>\zs>>>>>>/0<CR>`c]],
+  [[mc?^\([=><|]\)\1\{6\}<CR>l"_d?^<<<<<<<?0<CR>/^\([=><|]\)\1\{6\}<CR>"_d/^>\zs>>>>>>/0<CR>`c]],
   { noremap = true }
 )
 
